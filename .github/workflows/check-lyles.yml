@@ -1,0 +1,20 @@
+name: Daily Noah Lyles Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+
+jobs:
+  daily-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Daily check
+        run: |
+          echo "Noah Lyles daily check started"
+          echo "UTC time: $(date -u)"
+          echo "Daily automation is working."
