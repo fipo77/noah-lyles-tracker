@@ -191,9 +191,288 @@ async function loadLiveData() {
   }
 }
 
-draw();
+async function startTracker() {
+  try {
+    const response = await fetch(
+      "./data.json?v=" + Date.now(),
+      { cache: "no-store" }
+    );
 
-loadLiveData();
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    // ----- AKTUALIZUJ HORNY TRACKER PANEL -----
+
+    const main = document.querySelector("main");
+
+    const panel = document.createElement("section");
+    panel.className = "panel";
+    panel.style.border =
+      "1px solid rgba(49,218,132,.45)";
+
+    const checked =
+      new Date(data.last_checked);
+
+    const reachable =
+      data.summary?.sources_reachable ?? 0;
+
+    const total =
+      data.summary?.sources_total ?? 0;
+
+    panel.innerHTML = `
+      <div class="label">
+        AUTOMATICKÁ KONTROLA
+      </div>
+
+      <h3 style="color:#31da84">
+        🟢 Tracker je aktívny
+      </h3>
+
+      <p>
+        Posledná kontrola:<br>
+        <strong>
+          ${checked.toLocaleString("sk-SK")}
+        </strong>
+      </p>
+
+      <p class="privacy">
+        Oficiálne zdroje dostupné:
+        <strong>${reachable}/${total}</strong>
+      </p>
+    `;
+
+    main.prepend(panel);
+
+
+    // ----- VYTVOR MAPU LIVE STATUSOV -----
+
+    const liveMap = {};
+
+    (data.meetings || []).forEach(meeting => {
+      liveMap[meeting.city] = meeting;
+    });
+
+
+    // ----- VYKRESLI MITINGY -----
+
+    list.innerHTML = "";
+
+    meets.forEach(m => {
+
+      const special =
+        m[2] === "Silesia";
+
+      const live =
+        liveMap[m[2]];
+
+      const el =
+        document.createElement("article");
+
+      el.className =
+        "meet " +
+        (special ? "silesia" : "");
+
+
+      // ----- STATUS -----
+
+      let statusText =
+        "○ NOT ANNOUNCED";
+
+      let statusClass =
+        "unknown";
+
+      let statusColor =
+        "#7d91a5";
+
+
+      if (live) {
+
+        if (live.status === "CONFIRMED") {
+          statusText =
+            "● CONFIRMED · " +
+            live.event;
+
+          statusClass =
+            "confirmed";
+
+          statusColor =
+            "#31da84";
+        }
+
+        else if (live.status === "REVIEW") {
+          statusText =
+            "● REVIEW · " +
+            live.event;
+
+          statusClass =
+            "possible";
+
+          statusColor =
+            "#ffd51f";
+        }
+
+        else if (live.status === "POSSIBLE") {
+          statusText =
+            "● POSSIBLE · " +
+            live.event;
+
+          statusClass =
+            "possible";
+
+          statusColor =
+            "#ffad33";
+        }
+
+        else if (
+          live.status === "SOURCE_ERROR"
+        ) {
+          statusText =
+            "⚠ SOURCE ERROR";
+
+          statusColor =
+            "#ff6868";
+        }
+      }
+
+
+      // ----- OFICIALNY ZDROJ -----
+
+      let sourceButton = "";
+
+      if (live?.source_url) {
+        sourceButton = `
+          <a
+            href="${live.source_url}"
+            target="_blank"
+            rel="noopener"
+            style="
+              display:inline-block;
+              margin-top:10px;
+              color:#43aaf5;
+              font-size:12px;
+              text-decoration:none;
+            "
+          >
+            🔗 Overiť oficiálny zdroj
+          </a>
+        `;
+      }
+
+
+      // ----- HTML KARTY -----
+
+      el.innerHTML = `
+        <div class="date">
+          <div class="day">
+            ${m[0]}
+          </div>
+
+          <div class="month">
+            ${m[1]}
+          </div>
+        </div>
+
+        <div>
+
+          <div class="city">
+            ${special ? "⭐ " : ""}
+            ${m[2]}
+          </div>
+
+          <div class="country">
+            ${m[3]}
+          </div>
+
+          <div
+            class="status ${statusClass}"
+            style="color:${statusColor}"
+          >
+            ${statusText}
+          </div>
+
+          ${
+            special
+              ? `
+                <div class="mine">
+                  🎟️ 08G · rad 21 · miesto 19
+                </div>
+              `
+              : ""
+          }
+
+          ${
+            live?.reason
+              ? `
+                <div
+                  class="privacy"
+                  style="margin-top:7px"
+                >
+                  ${live.reason}
+                </div>
+              `
+              : ""
+          }
+
+          ${sourceButton}
+
+        </div>
+      `;
+
+      list.appendChild(el);
+    });
+
+
+    // ----- AKTUALIZUJ POCET POTVRDENYCH -----
+
+    const confirmed =
+      data.summary?.confirmed ?? 0;
+
+    const cards =
+      document.querySelectorAll(".value");
+
+    if (cards.length > 1) {
+      cards[1].textContent =
+        confirmed;
+    }
+
+  }
+
+  catch (error) {
+
+    console.error(error);
+
+    draw();
+
+    const panel =
+      document.createElement("section");
+
+    panel.className =
+      "panel";
+
+    panel.innerHTML = `
+      <div class="label">
+        AUTOMATICKÁ KONTROLA
+      </div>
+
+      <h3 style="color:#ffad33">
+        ⚠ Tracker nemohol načítať live dáta
+      </h3>
+
+      <p class="privacy">
+        ${String(error)}
+      </p>
+    `;
+
+    document
+      .querySelector("main")
+      .prepend(panel);
+  }
+}
+
+startTracker();
 </script>
 </body>
 </html>
