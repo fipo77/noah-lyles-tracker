@@ -245,6 +245,92 @@ async function startTracker() {
     `;
 
     main.prepend(panel);
+    // ----- NEW CONFIRMATION ALERT -----
+
+const confirmations =
+  data.new_confirmations || [];
+
+confirmations.forEach(item => {
+
+  const alert =
+    document.createElement("section");
+
+  alert.className = "panel";
+
+  alert.style.background =
+    "linear-gradient(135deg,#123d2d,#0b261d)";
+
+  alert.style.border =
+    "2px solid #31da84";
+
+  alert.style.marginBottom =
+    "14px";
+
+  alert.innerHTML = `
+    <div
+      style="
+        color:#31da84;
+        font-size:12px;
+        font-weight:900;
+        letter-spacing:1px;
+      "
+    >
+      🚨 NEW CONFIRMATION
+    </div>
+
+    <h2 style="margin:10px 0 5px">
+      Noah Lyles
+    </h2>
+
+    <div style="font-size:18px;font-weight:800">
+      ${item.city}
+    </div>
+
+    <div
+      style="
+        color:#91a4b8;
+        margin-top:5px;
+      "
+    >
+      ${item.date} · ${item.event}
+    </div>
+
+    <div
+      style="
+        color:#31da84;
+        font-weight:900;
+        margin-top:12px;
+      "
+    >
+      ● CONFIRMED
+    </div>
+
+    ${
+      item.source_url
+        ? `
+          <a
+            href="${item.source_url}"
+            target="_blank"
+            rel="noopener"
+            style="
+              display:inline-block;
+              margin-top:14px;
+              color:#43aaf5;
+              text-decoration:none;
+            "
+          >
+            🔗 Otvoriť oficiálny zdroj
+          </a>
+        `
+        : ""
+    }
+  `;
+
+  main.insertBefore(
+    alert,
+    panel.nextSibling
+  );
+});
 
 
     // ----- VYTVOR MAPU LIVE STATUSOV -----
