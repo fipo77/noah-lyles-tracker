@@ -18,50 +18,138 @@
 <button id="install" class="install hidden">Nainštalovať aplikáciu</button><section class="panel"><b>Ako nainštalovať na iPhone</b><p class="privacy">Otvoriť v Safari → Zdieľať → Pridať na plochu → Pridať.</p></section>
 </main><div id="offline" class="offline hidden">Ste offline. Zobrazujú sa naposledy uložené údaje.</div>
 <script>
-const meets=[["07","MAY","Doha","Qatar",0],["15","MAY","Shanghai / Keqiao","China",0],["22","MAY","Xiamen","China",0],["27","MAY","Rome","Italy",1],["30","MAY","Rabat","Morocco",0],["03","JUN","Oslo","Norway",1],["06","JUN","Stockholm","Sweden",1],["25","JUN","Paris","France",1],["03","JUL","Eugene","USA",0],["09","JUL","Monaco","Monaco",1],["13","JUL","Lausanne","Switzerland",1],["17","JUL","London","United Kingdom",1],["15","AUG","Silesia","Poland",2],["20","AUG","Brussels","Belgium",1],["25–26","AUG","Zurich Final","Switzerland",1]];
-function draw(f='all'){list.innerHTML='';meets.forEach(m=>{if(f==='eu'&&!m[4])return;if(f==='silesia'&&m[2]!=='Silesia')return;let s=m[2]==='Silesia';let e=document.createElement('article');e.className='meet '+(s?'silesia':'');e.innerHTML=`<div class="date"><div class="day">${m[0]}</div><div class="month">${m[1]}</div></div><div><div class="city">${s?'⭐ ':''}${m[2]}</div><div class="country">${m[3]}</div><div class="status ${s?'possible':'unknown'}">${s?'● POSSIBLE · 200 m':'○ NO LYLES CONFIRMATION'}</div>${s?'<div class="mine">🎟️ 08G · rad 21 · miesto 19</div>':''}</div>`;list.appendChild(e)})}draw();
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.f)});
-function net(){offline.classList.toggle('hidden',navigator.onLine)}addEventListener('online',net);addEventListener('offline',net);net();
+<script>
+const meets = [
+  ["07","MAY","Doha","Qatar",0],
+  ["15","MAY","Shanghai / Keqiao","China",0],
+  ["22","MAY","Xiamen","China",0],
+  ["27","MAY","Rome","Italy",1],
+  ["30","MAY","Rabat","Morocco",0],
+  ["03","JUN","Oslo","Norway",1],
+  ["06","JUN","Stockholm","Sweden",1],
+  ["25","JUN","Paris","France",1],
+  ["03","JUL","Eugene","USA",0],
+  ["09","JUL","Monaco","Monaco",1],
+  ["13","JUL","Lausanne","Switzerland",1],
+  ["17","JUL","London","United Kingdom",1],
+  ["15","AUG","Silesia","Poland",2],
+  ["20","AUG","Brussels","Belgium",1],
+  ["25–26","AUG","Zurich Final","Switzerland",1]
+];
+
+const list = document.getElementById("list");
+
+function draw(filter = "all") {
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  meets.forEach(m => {
+    if (filter === "eu" && !m[4]) return;
+    if (filter === "silesia" && m[2] !== "Silesia") return;
+
+    const special = m[2] === "Silesia";
+
+    const el = document.createElement("article");
+    el.className = "meet " + (special ? "silesia" : "");
+
+    el.innerHTML = `
+      <div class="date">
+        <div class="day">${m[0]}</div>
+        <div class="month">${m[1]}</div>
+      </div>
+
+      <div>
+        <div class="city">
+          ${special ? "⭐ " : ""}${m[2]}
+        </div>
+
+        <div class="country">${m[3]}</div>
+
+        <div class="status ${special ? "possible" : "unknown"}">
+          ${special
+            ? "● POSSIBLE · 200 m"
+            : "○ NO LYLES CONFIRMATION"}
+        </div>
+
+        ${special
+          ? '<div class="mine">🎟️ 08G · rad 21 · miesto 19</div>'
+          : ""}
+      </div>
+    `;
+
+    list.appendChild(el);
+  });
+}
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document
+      .querySelectorAll(".tab")
+      .forEach(x => x.classList.remove("on"));
+
+    button.classList.add("on");
+
+    draw(button.dataset.f);
+  });
+});
 
 async function loadLiveData() {
+
+  const main = document.querySelector("main");
+
+  if (!main) return;
+
   try {
+
     const response = await fetch(
-      "data.json?t=" + Date.now(),
-      { cache: "no-store" }
+      "./data.json?v=" + Date.now(),
+      {
+        cache: "no-store"
+      }
     );
 
     if (!response.ok) {
-      throw new Error("data.json: " + response.status);
+      throw new Error(
+        "HTTP " + response.status
+      );
     }
 
     const data = await response.json();
 
-    console.log("Live Noah Lyles data:", data);
+    const checked = new Date(
+      data.last_checked
+    );
 
-    const checked = new Date(data.last_checked);
-
-    const box = document.createElement("section");
-    box.className = "panel";
-
-    const sourceRows = (data.sources || []).map(source => {
-      const icon = source.reachable ? "✅" : "❌";
-
-      return `
-        <div style="margin-top:8px">
-          ${icon} ${source.name}
+    const sources = (data.sources || [])
+      .map(source => `
+        <div style="margin:8px 0">
+          ${source.reachable ? "✅" : "❌"}
+          ${source.name}
         </div>
-      `;
-    }).join("");
+      `)
+      .join("");
 
-    box.innerHTML = `
-      <div class="label">AUTOMATICKÁ KONTROLA</div>
+    const panel =
+      document.createElement("section");
 
-      <h3>
+    panel.className = "panel";
+
+    panel.style.border =
+      "1px solid rgba(49,218,132,.45)";
+
+    panel.innerHTML = `
+      <div class="label">
+        AUTOMATICKÁ KONTROLA
+      </div>
+
+      <h3 style="color:#31da84">
         🟢 Tracker je aktívny
       </h3>
 
       <p>
-        Posledná kontrola:
+        Posledná kontrola:<br>
+
         <strong>
           ${checked.toLocaleString("sk-SK")}
         </strong>
@@ -71,44 +159,44 @@ async function loadLiveData() {
         OFICIÁLNE ZDROJE
       </div>
 
-      ${sourceRows}
+      ${sources}
     `;
 
-    const main = document.querySelector("main");
-
-    main.insertBefore(
-      box,
-      main.firstChild
-    );
+    main.prepend(panel);
 
   } catch (error) {
 
-    console.error(error);
+    const panel =
+      document.createElement("section");
 
-    const box = document.createElement("section");
-    box.className = "panel";
+    panel.className = "panel";
 
-    box.innerHTML = `
-      <div class="label">AUTOMATICKÁ KONTROLA</div>
+    panel.style.border =
+      "1px solid rgba(255,173,51,.55)";
+
+    panel.innerHTML = `
+      <div class="label">
+        AUTOMATICKÁ KONTROLA
+      </div>
 
       <h3 style="color:#ffad33">
-        ⚠ Údaje sa nepodarilo načítať
+        ⚠ Tracker nemohol načítať data.json
       </h3>
 
       <p class="privacy">
-        Aplikácia zobrazuje posledné dostupné údaje.
+        ${String(error)}
       </p>
     `;
 
-    document.querySelector("main")
-      .insertBefore(
-        box,
-        document.querySelector("main").firstChild
-      );
+    main.prepend(panel);
   }
 }
 
+draw();
+
 loadLiveData();
+</script>
+
 </script>
 </body>
 </html>
