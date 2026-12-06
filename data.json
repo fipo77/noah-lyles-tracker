@@ -109,6 +109,13 @@
       "evidence": ""
     }
   ],
-  "safety_note": "The tracker uses public competition information only. It does not track live location, hotels or private training.",
-  "new_confirmations": []
+  "safety_note": "The tracker uses public competition information only. It does not track live location, hotels or private training.","new_confirmations": [
+  {
+    "city": "Silesia",
+    "country": "Poland",
+    "date": "2027-08-15",
+    "event": "200m Men",
+    "source_url": "https://silesia.diamondleague.com/programme-results/"
+  }
+]
 }
