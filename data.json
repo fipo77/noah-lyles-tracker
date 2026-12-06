@@ -1,7 +1,7 @@
 {
   "athlete": "Noah Lyles",
   "athlete_id": "14536762",
-  "last_checked": "2026-12-06T10:08:27.825660+00:00",
+  "last_checked": "2026-12-06T10:18:26.643531+00:00",
   "tracker_version": "2.0",
   "summary": {
     "confirmed": 0,
@@ -109,13 +109,6 @@
       "evidence": ""
     }
   ],
-  "safety_note": "The tracker uses public competition information only. It does not track live location, hotels or private training.","new_confirmations": [
-  {
-    "city": "Silesia",
-    "country": "Poland",
-    "date": "2027-08-15",
-    "event": "200m Men",
-    "source_url": "https://silesia.diamondleague.com/programme-results/"
-  }
-]
+  "safety_note": "The tracker uses public competition information only. It does not track live location, hotels or private training.",
+  "new_confirmations": []
 }
