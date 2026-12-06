@@ -23,7 +23,6 @@ function draw(f='all'){list.innerHTML='';meets.forEach(m=>{if(f==='eu'&&!m[4])re
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.f)});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 function net(){offline.classList.toggle('hidden',navigator.onLine)}addEventListener('online',net);addEventListener('offline',net);net();
-let prompt;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;install.classList.remove('hidden')});install.onclick=async()=>{if(prompt){prompt.prompt();await prompt.userChoice;prompt=null;install.classList.add('hidden')}};
 
 async function loadLiveData() {
   try {
