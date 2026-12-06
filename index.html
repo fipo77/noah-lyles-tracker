@@ -21,7 +21,6 @@
 const meets=[["07","MAY","Doha","Qatar",0],["15","MAY","Shanghai / Keqiao","China",0],["22","MAY","Xiamen","China",0],["27","MAY","Rome","Italy",1],["30","MAY","Rabat","Morocco",0],["03","JUN","Oslo","Norway",1],["06","JUN","Stockholm","Sweden",1],["25","JUN","Paris","France",1],["03","JUL","Eugene","USA",0],["09","JUL","Monaco","Monaco",1],["13","JUL","Lausanne","Switzerland",1],["17","JUL","London","United Kingdom",1],["15","AUG","Silesia","Poland",2],["20","AUG","Brussels","Belgium",1],["25–26","AUG","Zurich Final","Switzerland",1]];
 function draw(f='all'){list.innerHTML='';meets.forEach(m=>{if(f==='eu'&&!m[4])return;if(f==='silesia'&&m[2]!=='Silesia')return;let s=m[2]==='Silesia';let e=document.createElement('article');e.className='meet '+(s?'silesia':'');e.innerHTML=`<div class="date"><div class="day">${m[0]}</div><div class="month">${m[1]}</div></div><div><div class="city">${s?'⭐ ':''}${m[2]}</div><div class="country">${m[3]}</div><div class="status ${s?'possible':'unknown'}">${s?'● POSSIBLE · 200 m':'○ NO LYLES CONFIRMATION'}</div>${s?'<div class="mine">🎟️ 08G · rad 21 · miesto 19</div>':''}</div>`;list.appendChild(e)})}draw();
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.f)});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 function net(){offline.classList.toggle('hidden',navigator.onLine)}addEventListener('online',net);addEventListener('offline',net);net();
 
 async function loadLiveData() {
