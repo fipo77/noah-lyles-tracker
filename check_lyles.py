@@ -254,7 +254,56 @@ data = {
     )
 }
 
+# Load previous tracker state
+previous_data = {}
 
+try:
+    with open(
+        "data.json",
+        "r",
+        encoding="utf-8"
+    ) as previous_file:
+        previous_data = json.load(previous_file)
+except Exception:
+    previous_data = {}
+
+
+previous_status = {}
+
+for meeting in previous_data.get(
+    "meetings",
+    []
+):
+    previous_status[
+        meeting.get("city")
+    ] = meeting.get("status")
+
+
+# Detect newly confirmed meetings
+new_confirmations = []
+
+for meeting in checked_meetings:
+
+    old_status = previous_status.get(
+        meeting["city"]
+    )
+
+    new_status = meeting["status"]
+
+    if (
+        new_status == "CONFIRMED"
+        and old_status != "CONFIRMED"
+    ):
+        new_confirmations.append({
+            "city": meeting["city"],
+            "country": meeting["country"],
+            "date": meeting["date"],
+            "event": meeting["event"],
+            "source_url": meeting["source_url"]
+        })
+
+
+data["new_confirmations"] = new_confirmations
 with open(
     "data.json",
     "w",
