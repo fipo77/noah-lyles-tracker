@@ -24,4 +24,93 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelect
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 function net(){offline.classList.toggle('hidden',navigator.onLine)}addEventListener('online',net);addEventListener('offline',net);net();
 let prompt;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;install.classList.remove('hidden')});install.onclick=async()=>{if(prompt){prompt.prompt();await prompt.userChoice;prompt=null;install.classList.add('hidden')}};
-</script></body></html>
+
+async function loadLiveData() {
+  try {
+    const response = await fetch(
+      "data.json?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("data.json: " + response.status);
+    }
+
+    const data = await response.json();
+
+    console.log("Live Noah Lyles data:", data);
+
+    const checked = new Date(data.last_checked);
+
+    const box = document.createElement("section");
+    box.className = "panel";
+
+    const sourceRows = (data.sources || []).map(source => {
+      const icon = source.reachable ? "✅" : "❌";
+
+      return `
+        <div style="margin-top:8px">
+          ${icon} ${source.name}
+        </div>
+      `;
+    }).join("");
+
+    box.innerHTML = `
+      <div class="label">AUTOMATICKÁ KONTROLA</div>
+
+      <h3>
+        🟢 Tracker je aktívny
+      </h3>
+
+      <p>
+        Posledná kontrola:
+        <strong>
+          ${checked.toLocaleString("sk-SK")}
+        </strong>
+      </p>
+
+      <div class="label">
+        OFICIÁLNE ZDROJE
+      </div>
+
+      ${sourceRows}
+    `;
+
+    const main = document.querySelector("main");
+
+    main.insertBefore(
+      box,
+      main.firstChild
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    const box = document.createElement("section");
+    box.className = "panel";
+
+    box.innerHTML = `
+      <div class="label">AUTOMATICKÁ KONTROLA</div>
+
+      <h3 style="color:#ffad33">
+        ⚠ Údaje sa nepodarilo načítať
+      </h3>
+
+      <p class="privacy">
+        Aplikácia zobrazuje posledné dostupné údaje.
+      </p>
+    `;
+
+    document.querySelector("main")
+      .insertBefore(
+        box,
+        document.querySelector("main").firstChild
+      );
+  }
+}
+
+loadLiveData();
+</script>
+</body>
+</html>
