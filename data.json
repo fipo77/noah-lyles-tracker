@@ -1,8 +1,8 @@
 {
   "athlete": "Noah Lyles",
   "athlete_id": "14536762",
-  "last_checked": "2026-12-06T10:18:26.643531+00:00",
-  "tracker_version": "2.0",
+  "last_checked": "2026-12-06T12:12:15.377290+00:00",
+  "tracker_version": "3.0",
   "summary": {
     "confirmed": 0,
     "review": 0,
@@ -109,6 +109,6 @@
       "evidence": ""
     }
   ],
-  "safety_note": "The tracker uses public competition information only. It does not track live location, hotels or private training.",
-  "new_confirmations": []
+  "new_confirmations": [],
+  "safety_note": "Public competition information only; no live location, hotel, travel, or private training tracking."
 }
