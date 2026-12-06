@@ -1,0 +1,85 @@
+{
+  "athlete": "Noah Lyles",
+  "athlete_id": "14536762",
+  "last_checked": "2026-12-06T08:17:11.037107+00:00",
+  "sources": [
+    {
+      "name": "Wanda Diamond League",
+      "url": "https://www.diamondleague.com/athlete/14536762/",
+      "reachable": true,
+      "noah_found": false
+    },
+    {
+      "name": "World Athletics",
+      "url": "https://worldathletics.org/athletes/-/14536762",
+      "reachable": true,
+      "noah_found": false
+    }
+  ],
+  "meetings": [
+    {
+      "date": "2027-05-07",
+      "city": "Doha",
+      "country": "Qatar",
+      "event": "200m",
+      "status": "POSSIBLE",
+      "reason": "Men's 200m is scheduled. Noah Lyles has not yet been confirmed."
+    },
+    {
+      "date": "2027-05-30",
+      "city": "Rabat",
+      "country": "Morocco",
+      "event": "200m",
+      "status": "POSSIBLE",
+      "reason": "Men's 200m is scheduled. Noah Lyles has not yet been confirmed."
+    },
+    {
+      "date": "2027-06-06",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "event": "200m",
+      "status": "POSSIBLE",
+      "reason": "Men's 200m is scheduled. Noah Lyles has not yet been confirmed."
+    },
+    {
+      "date": "2027-07-03",
+      "city": "Eugene",
+      "country": "USA",
+      "event": "200m",
+      "status": "POSSIBLE",
+      "reason": "Men's 200m is scheduled. Noah Lyles has not yet been confirmed."
+    },
+    {
+      "date": "2027-07-09",
+      "city": "Monaco",
+      "country": "Monaco",
+      "event": "200m",
+      "status": "POSSIBLE",
+      "reason": "Men's 200m is scheduled. Noah Lyles has not yet been confirmed."
+    },
+    {
+      "date": "2027-08-15",
+      "city": "Silesia",
+      "country": "Poland",
+      "event": "200m",
+      "status": "POSSIBLE",
+      "reason": "Men's 200m is scheduled. Noah Lyles has not yet been confirmed."
+    },
+    {
+      "date": "2027-08-20",
+      "city": "Brussels",
+      "country": "Belgium",
+      "event": "200m",
+      "status": "POSSIBLE",
+      "reason": "Men's 200m is scheduled. Noah Lyles has not yet been confirmed."
+    },
+    {
+      "date": "2027-08-25",
+      "city": "Zurich Final",
+      "country": "Switzerland",
+      "event": "200m",
+      "status": "POSSIBLE",
+      "reason": "Men's 200m is scheduled. Noah Lyles has not yet been confirmed."
+    }
+  ]
+}
